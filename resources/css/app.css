@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../../app/Livewire';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-canvas: #f6f7fb;
+    --color-surface: #ffffff;
+    --color-ink: #14151a;
+    --color-muted: #6b7280;
+    --color-line: #eceef3;
+    --color-brand: #6366f1;
+    --color-brand-soft: #eef0ff;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    /* Native dark-mode: NativePHP / the OS sets prefers-color-scheme. */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            color-scheme: dark;
+            --color-canvas: #0b0c10;
+            --color-surface: #16181f;
+            --color-ink: #f3f4f8;
+            --color-muted: #9aa0ab;
+            --color-line: #242730;
+            --color-brand: #818cf8;
+            --color-brand-soft: #1d1f2b;
+        }
+    }
+
+    html,
+    body {
+        height: 100%;
+        background: var(--color-canvas);
+        color: var(--color-ink);
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        /* Respect device notches / home indicator (NativePHP safe-area insets). */
+        padding-top: var(--inset-top, 0px);
+        padding-bottom: var(--inset-bottom, 0px);
+        padding-left: var(--inset-left, 0px);
+        padding-right: var(--inset-right, 0px);
+    }
+
+    button {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+@layer components {
+    .card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-line);
+        border-radius: 1.25rem;
+    }
+
+    .pressable {
+        transition:
+            transform 0.12s ease,
+            opacity 0.12s ease;
+    }
+    .pressable:active {
+        transform: scale(0.97);
+        opacity: 0.9;
+    }
+}
+
+/* Slide-up entrance for newly added rows. */
+@keyframes pop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.animate-pop {
+    animation: pop-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Hide scrollbars but keep scroll. */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
